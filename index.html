@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>看见 · 拍一张，我讲给你听</title>
+<link rel="stylesheet" href="./styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.54/dist/connect.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <b>看见</b><span class="en">LENS</span>
+  </div>
+  <div class="connect-wrap">
+    <polli-connect id="pconnect" budget="0.50" expiry="7" permissions="profile,usage" label="连接账号"></polli-connect>
+  </div>
+</header>
+
+<main id="app">
+  <section class="hero" id="hero">
+    <h1>拍一张，<br>我讲给你听。</h1>
+    <p class="sub">不用懂它是什么。<br>对准它，按一下。</p>
+    <button class="shutter" id="shutter" aria-label="拍照">
+      <span class="ring"></span>
+      <span class="core"></span>
+    </button>
+    <div class="alt">
+      <button class="ghost" id="pick">从相册选</button>
+    </div>
+  </section>
+
+  <section class="view" id="view" hidden>
+    <div class="shot">
+      <img id="shotImg" alt="">
+      <div class="scan" id="scan"></div>
+    </div>
+    <div class="modes" id="modes" role="tablist">
+      <button class="chip on" data-mode="explain">这是什么</button>
+      <button class="chip" data-mode="why">为什么是这样</button>
+      <button class="chip" data-mode="english">教我英语</button>
+    </div>
+    <div class="answer" id="answer" aria-live="polite"></div>
+    <div class="actions" id="actions" hidden>
+      <button class="primary" id="speak">听她说</button>
+      <button class="ghost" id="again">再拍一张</button>
+    </div>
+  </section>
+
+  <section class="history" id="historyWrap" hidden>
+    <div class="history-head"><span>看过的东西</span><button class="link" id="clear">清空</button></div>
+    <div class="strip" id="history"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>模型</span>
+  <select id="model">
+    <option value="tencent/hy4-flash" selected>hy4-flash（快、便宜）</option>
+    <option value="openai/gpt-5.4-nano">gpt-5.4-nano（更准）</option>
+    <option value="x-ai/grok-4.7">grok-4.7（最强）</option>
+  </select>
+  <span class="spend" id="spend"></span>
+</footer>
+
+<input type="file" id="file" accept="image/*" capture="environment" hidden>
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
