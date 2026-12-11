@@ -28,8 +28,8 @@ function toast(msg, ms = 2400) {
   toast._t = setTimeout(() => { t.hidden = true; }, ms);
 }
 
-function savedKey() { try { return localStorage.getItem('pollen.key') || ''; } catch { return ''; } }
-function saveKey(k) { try { localStorage.setItem('pollen.key', k); } catch {} }
+function savedKey() { try { return sessionStorage.getItem('pollen.key') || ''; } catch { return ''; } }
+function saveKey(k) { try { sessionStorage.setItem('pollen.key', k); try { localStorage.removeItem('pollen.key'); } catch {} } catch {} }
 
 function currentKey() {
   const pc = $('pconnect');
