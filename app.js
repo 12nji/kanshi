@@ -119,11 +119,12 @@ function askModel() {
       }
       const json = JSON.parse(text);
       const content = json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content || '';
-      const data = parseJson(content);
-      if (!data) return reject(new Error('模型没给出能读的答案'));
-      if (/needs about|complete a quest|top up|insufficient/i.test(content)) {
+      if (/needs about|complete a quest|top up|insufficient|balance/i.test(content)) {
         return reject(Object.assign(new Error(content.slice(0, 160)), { code: 'BALANCE' }));
       }
+      const data = parseJson(content);
+      if (!data) return reject(new Error('模型没给出能读的答案'));
+      if (!Array.isArray(data.details)) data.details = [];
       resolve(data);
     } catch (e) { reject(e); }
   });
