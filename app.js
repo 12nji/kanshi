@@ -160,20 +160,14 @@ function renderError(err) {
   const box = $('answer');
   const code = err && err.code;
   if (code === 'NO_KEY') {
-    box.innerHTML = '<h2>还没连上你的账号</h2>' +
-      '<p class="lead">右上角点「连接账号」，用你自己的 Pollinations 余额付费——</p>' +
-      '<div class="tip">这个 app 没有服务器，你的 key 只留在你这部手机上。<br>也可以直接粘贴一个 API key：</div>' +
-      '<div style="display:flex;gap:8px;margin-top:10px"><input id="keyin" placeholder="sk_... 或 pollen key" style="flex:1;background:#0e141b;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink)"><button class="ghost" id="keysave">保存</button></div>';
+    box.innerHTML = '<h2>先连上你的 Pollinations 账号</h2>' +
+      '<p class="lead">点右上角「连接账号」。用你自己的余额付费，花多少你说了算。</p>' +
+      '<div class="tip">这个 app 没有服务器：照片和 key 都只在你这部手机上，直连 Pollinations，不经过任何人。</div>';
     $('actions').hidden = true;
-    const b = $('keysave');
-    if (b) b.onclick = () => { const v = ($('keyin').value || '').trim(); if (!v) return; saveKey(v); toast('已保存，再拍一张'); };
     return;
   }
   if (code === 'UNAUTHORIZED') {
-    box.innerHTML = '<h2>这把 key 不认</h2><p class="lead">可能填错了，或者已经失效。</p><div class="tip">点右上角「连接账号」重新连一次；也可以去 <a href="https://enter.pollinations.ai/keys" target="_blank" rel="noopener" style="color:var(--acc2)">enter.pollinations.ai/keys</a> 取一把新的，粘到底下。</div>' +
-      '<div style="display:flex;gap:8px;margin-top:10px"><input id="keyin" placeholder="sk_..." style="flex:1;background:#0e141b;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink)"><button class="ghost" id="keysave">换这把</button></div>';
-    const kb = $('keysave');
-    if (kb) kb.onclick = () => { const v = ($('keyin').value || '').trim(); if (!v) return; saveKey(v); toast('换好了，再拍一张'); };
+    box.innerHTML = '<h2>登录过期了</h2><p class="lead">连接已经失效，重新连一次就好。</p><div class="tip">点右上角「连接账号」重新登录；余额和账单都在 <a href="https://enter.pollinations.ai" target="_blank" rel="noopener" style="color:var(--acc2)">enter.pollinations.ai</a>。</div>';
     return;
   }
   if (code === 'BALANCE' || /balance|top up|quest|needs about/i.test(String(err && err.message))) {

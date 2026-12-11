@@ -1,5 +1,9 @@
 # 看见 LENS
 
+[![Made with pollinations.ai](https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg)](https://pollinations.ai/?ref=badge)
+
+![screenshot](docs/screenshot.png)
+
 Point your camera at anything and it tells you what you're looking at — in plain language, spoken out loud.
 
 Built for the [Pollinations](https://pollinations.ai) quest **#20023 — "Point your camera, understand what you see"**.
@@ -21,7 +25,7 @@ Every answer is strict JSON rendered into a fixed card (title, lead, 3 details, 
 ## BYOP flow
 
 1. The page embeds <polli-connect> from @pollinations/ui. Clicking 连接账号 runs Pollinations account flow; the API key is exposed on the element and kept in sessionStorage only.
-2. A key can also be pasted by hand (sk_...) in the account prompt or the error card.
+2. Visitors are never asked to paste a key — sign-in is the only path in the UI. (For local development only, ?key=sk_... can seed storage.)
 3. Every request goes **directly** from the browser to https://gen.pollinations.ai/v1/chat/completions with that key. Nothing is relayed through a third party.
 4. Vision uses any text model that accepts images — default tencent/hy4-flash (cheapest); also openai/gpt-6-luna, openai/gpt-5.4-nano, x-ai/grok-4.7, deepseek/deepseek-v4.1-flash.
 
