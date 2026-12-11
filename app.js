@@ -247,6 +247,8 @@ $('pick').onclick = pick;
 $('again').onclick = () => { $('hero').hidden = false; $('view').hidden = true; state.dataUrl = ''; state.last = null; pick(); };
 $('speak').onclick = speak;
 $('clear').onclick = () => { try { localStorage.removeItem(HKEY); } catch {} drawHistory(); };
+const pcEl = $('pconnect');
+if (pcEl) pcEl.addEventListener('change', () => { if (pcEl.apiKey) toast('账号连上了'); });
 [...document.querySelectorAll('.chip')].forEach(c => c.onclick = () => {
   [...document.querySelectorAll('.chip')].forEach(x => x.classList.toggle('on', x === c));
   state.mode = c.dataset.mode;
